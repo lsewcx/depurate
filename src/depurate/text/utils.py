@@ -1,7 +1,9 @@
 
+import re
+
+import emoji
 import hanzidentifier
 from loguru import logger
-import re
 from zhon import pinyin
 
 _PINYIN_WORD = re.compile(
@@ -18,3 +20,5 @@ def is_mixed_hanzi(text:str)->bool:
 def has_pinyin(text: str) -> bool:
     return _PINYIN_WORD.search(text) is not None
 
+def has_emoji(text:str)->bool:
+    return emoji.emoji_count(text)>0

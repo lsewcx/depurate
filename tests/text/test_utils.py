@@ -1,7 +1,7 @@
 import pytest
 from loguru import logger
 
-from depurate.text.utils import has_pinyin, is_mixed_hanzi
+from depurate.text.utils import has_emoji, has_pinyin, is_mixed_hanzi
 
 
 @pytest.mark.parametrize(
@@ -15,7 +15,7 @@ from depurate.text.utils import has_pinyin, is_mixed_hanzi
         ("", False),
     ],
 )
-def test_is_mixed_hanzi(text, mixed):
+def test_is_mixed_hanzi(text:str, mixed:bool):
     assert is_mixed_hanzi(text) is mixed
 
 
@@ -50,3 +50,21 @@ def test_warns_when_text_has_no_hanzi():
 )
 def test_has_pinyin(text, found):
     assert has_pinyin(text) is found
+
+
+@pytest.mark.parametrize(
+    ("text", "found"),
+    [
+        ("你好😊", True),
+        ("1️⃣", True),
+        ("👩‍🚀", True),
+        ("🇨🇳", True),
+        ("❤️", True),
+        ("你好", False),
+        ("1", False),
+        ("#", False),
+        ("", False),
+    ],
+)
+def test_has_emoji(text, found):
+    assert has_emoji(text) is found
